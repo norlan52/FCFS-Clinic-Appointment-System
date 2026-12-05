@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clinic Appointment System (FCFS)</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Clinic Appointment System</h1>
+    <p>Patients are served in the order they arrive. The first one to join the queue is the first one called. This is First-Come, First-Served (FCFS).</p>
+</header>
+
+<main>
+    <section>
+        <h2>Add patient to queue</h2>
+
+        <label for="name">Patient name</label>
+        <input id="name" placeholder="e.g. Erwin Noja Batterbonia" autocomplete="off">
+
+        <label for="svc">Service</label>
+        <select id="svc">
+            <option value="10">Consultation (10 min)</option>
+            <option value="15">Check-up (15 min)</option>
+            <option value="20">Laboratory (20 min)</option>
+            <option value="30">Dental (30 min)</option>
+        </select>
+
+        <div class="row">
+            <button id="add">Join queue</button>
+            <button id="sample" class="alt">Add sample patients</button>
+        </div>
+
+        <p class="note">Arrival time is saved automatically when you press Join queue.</p>
+    </section>
+
+    <section>
+        <div class="now" aria-live="polite">
+            <small>Now serving</small>
+            <strong id="serving">No one yet</strong>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <b id="sWaiting">0</b>
+                <span>Waiting</span>
+            </div>
+
+            <div class="stat">
+                <b id="sDone">0</b>
+                <span>Served</span>
+            </div>
+
+            <div class="stat">
+                <b id="sAvg">0</b>
+                <span>Avg wait (min)</span>
+            </div>
+        </div>
+
+        <div class="row" style="margin:0 0 14px">
+            <button id="next" class="call">Call next patient</button>
+            <button id="reset" class="alt">Reset all</button>
+        </div>
+
+        <h2>Waiting queue</h2>
+        <div id="bar" class="bar" aria-label="Estimated service order"></div>
+        <div class="tw" id="queueBox"></div>
+    </section>
+
+    <section class="full">
+        <h2>Served patients</h2>
+        <div class="tw" id="doneBox"></div>
+        <p class="note">Waiting time = time called − time arrived. Turnaround = waiting time + service time.</p>
+    </section>
+</main>
+
+<script src="function.js"></script>
+<script src="animations.js"></script>
+</body>
+</html>
