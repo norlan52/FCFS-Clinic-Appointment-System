@@ -1,121 +1,129 @@
-* { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #F0F7F6;
-  color: #10302E;
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
-/* Header */
-header {
-  background: #0F766E;
-  color: white;
-  padding: 24px 20px;
+* {
+    box-sizing: border-box;
 }
-header h1 { margin: 0 0 6px; font-size: 28px; }
-header p { margin: 0; max-width: 700px; color: #D6EFEB; }
 
-/*Page layout*/
+/* Main layout */
 main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 16px;
-  align-items: start;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
 }
+
 section {
-  background: white;
-  border: 1px solid #D5E6E3;
-  border-radius: 8px;
-  padding: 16px;
+    min-width: 0;
+    width: 100%;
 }
-section.full { grid-column: 1 / -1; }
-h2 { margin: 0 0 12px; font-size: 18px; }
-
-/* Form */
-label {
-  display: block;
-  margin: 10px 0 4px;
-  font-size: 14px;
-  font-weight: bold;
-}
-input, select {
-  width: 100%;
-  padding: 10px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
-  border: 1px solid #B9D3CF;
-  border-radius: 6px;
-  background: white;
-  color: #10302E;
-}
-input:focus, select:focus, button:focus {
-  outline: 3px solid #7CCBC2;
-}
-
-/* Buttons */
-.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-button {
-  padding: 10px 16px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
-  border: none;
-  border-radius: 6px;
-  background: #0F766E;
-  color: white;
-  cursor: pointer;
-}
-button:hover { background: #0B5A54; }
-button.alt {
-  background: white;
-  color: #10302E;
-  border: 1px solid #B9D3CF;
-}
-button.alt:hover { background: #E0F2EF; }
-button.call { font-weight: bold; }
-
-.note { margin: 12px 0 0; font-size: 14px; color: #4D6B68; }
-
-/* Now serving */
-.now {
-  background: #E0F2EF;
-  border: 1px solid #B5DDD7;
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-}
-.now small { display: block; font-size: 14px; color: #4D6B68; }
-.now strong { font-size: 22px; color: #0B5A54; }
-
-/* Stats */
-.stats { display: flex; gap: 10px; margin-bottom: 14px; }
-.stat {
-  flex: 1;
-  background: #F6FAF9;
-  border: 1px solid #D5E6E3;
-  border-radius: 8px;
-  padding: 10px 12px;
-}
-.stat b { display: block; font-size: 24px; }
-.stat span { font-size: 14px; color: #4D6B68; }
 
 /* Tables */
-.tw { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td {
-  padding: 10px 8px;
-  text-align: left;
-  white-space: nowrap;
-  border-bottom: 1px solid #D5E6E3;
+.tw {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
-th { background: #F6FAF9; color: #4D6B68; }
 
-/* Phones and small screens */
+table {
+    min-width: 600px;
+}
+
+/* Tablet and mobile */
 @media (max-width: 800px) {
-  main { grid-template-columns: 1fr; }
-  .stats { flex-wrap: wrap; }
-  .stat { min-width: 120px; }
+
+    header {
+        width: 100%;
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    section {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+    }
+
+    section.full {
+        grid-column: 1;
+    }
+
+    /* Statistics */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat {
+        min-width: 0;
+        padding: 10px 5px;
+    }
+
+    .stat b {
+        font-size: 21px;
+    }
+
+    .stat span {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Buttons */
+    .row {
+        gap: 8px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+
+    main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .stat b {
+        font-size: 18px;
+    }
+
+    .stat span {
+        font-size: 11px;
+    }
+
+    button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
 }
